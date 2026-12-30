@@ -1,0 +1,8 @@
+{
+  "name": "ONLYOFFICE DocServer Admin Panel",
+  "description": "Administration dashboard for managing ONLYOFFICE Document Server build, license, connections, database, JWT, and test example services.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

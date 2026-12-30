@@ -1,0 +1,479 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "Ubuntu Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-oo-orange: #FF6F3D;
+  --color-oo-orange-hover: #E85E2E;
+  --color-oo-surface: #FFFFFF;
+  --color-oo-sidebar: #FAFAFA;
+  --color-oo-sidebar-active: #EBEBEB;
+  --color-oo-border: #E5E7EB;
+  --color-oo-border-strong: #D1D5DB;
+  --color-oo-text: #333333;
+  --color-oo-text-muted: #666666;
+  --color-oo-text-mono: #555555;
+  --color-oo-badge-green-bg: #E6F4EA;
+  --color-oo-badge-green-text: #15803D;
+  --color-oo-badge-gray-bg: #EBEBEB;
+  --color-oo-badge-gray-text: #4B5563;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.5;
+    background-color: #FFFFFF;
+    color: #333333;
+    margin: 0;
+    padding: 0;
+  }
+
+  .dark,
+  .dark body {
+    background-color: #3A3C49;
+    color: #F4F4F6;
+    color-scheme: dark;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5 {
+    font-family: var(--font-sans);
+    letter-spacing: -0.02em;
+  }
+
+  code,
+  pre,
+  kbd,
+  samp {
+    font-family: var(--font-mono);
+    font-weight: 400;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    font-family: var(--font-sans);
+    color: #808080;
+  }
+
+  .dark input::placeholder,
+  .dark textarea::placeholder {
+    font-family: var(--font-sans);
+    color: #9092A6;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Global Action Button Typography (SemiBold 600) & Icon-to-Text Gap (10px)   */
+/* Applies across both Light and Dark modes for Primary, Secondary & Danger.  */
+/* -------------------------------------------------------------------------- */
+
+main button:not([role="switch"]):not([role="option"]):not([aria-haspopup="listbox"]):not(.text-left),
+[role="dialog"] button:not([role="switch"]):not([role="option"]):not([aria-haspopup="listbox"]):not(.text-left) {
+  font-weight: 600;
+}
+
+main button:not([role="switch"]):not([role="option"]):not([role="tab"]):not([aria-haspopup="listbox"]):not(.text-left):not(.flex-col):has(> svg),
+[role="dialog"] button:not([role="switch"]):not([role="option"]):not([role="tab"]):not([aria-haspopup="listbox"]):not(.text-left):not(.flex-col):has(> svg) {
+  gap: 10px;
+}
+
+/* Callouts: Filled Surface + 2px Left Accent Bar ONLY (No Outer Border) */
+[data-ds-callout="true"] {
+  border-top-width: 0;
+  border-right-width: 0;
+  border-bottom-width: 0;
+  box-shadow: none;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Dark Mode — Gray (#3A3C49), Dark Emerald (#0B6E4F) & True Red (#DC2626)    */
+/* Unlayered rules override Tailwind v4 light utilities while `:not(...)`     */
+/* preserves every explicit `dark:*` utility class cleanly.                   */
+/* -------------------------------------------------------------------------- */
+
+/* Cards Match Main Workspace Canvas (Gray-900 #3A3C49 + 1px #585A6D border) */
+.dark .bg-white:not([class*="dark:bg-"]),
+.dark .bg-\[\#FFFFFF\]:not([class*="dark:bg-"]) {
+  background-color: #3A3C49;
+}
+
+/* Floating Dialog / Modal Panels (Gray-800 #494B5B for overlay elevation) */
+.dark [role="dialog"] > .bg-white:not([class*="dark:bg-"]),
+.dark [role="dialog"] > .bg-\[\#FFFFFF\]:not([class*="dark:bg-"]),
+.dark [role="dialog"].bg-white:not([class*="dark:bg-"]),
+.dark [role="dialog"].bg-\[\#FFFFFF\]:not([class*="dark:bg-"]) {
+  background-color: #494B5B;
+}
+
+/* Recessed Sub-Surfaces, Table Headers & Code Wells (#323440) */
+.dark .bg-\[\#F9F9F9\]:not([class*="dark:bg-"]),
+.dark .bg-\[\#F9FAFB\]:not([class*="dark:bg-"]),
+.dark .bg-\[\#FAFAFA\]:not([class*="dark:bg-"]),
+.dark .bg-\[\#F5F5F5\]:not([class*="dark:bg-"]) {
+  background-color: #323440;
+}
+
+/* Elevated Neutral Chips, Icon Wells & Sub-Bars (Gray-800 #494B5B) */
+.dark .bg-\[\#F3F4F6\]:not([class*="dark:bg-"]),
+.dark .bg-\[\#EFEFEF\]:not([class*="dark:bg-"]),
+.dark .bg-\[\#EBEBEB\]:not([class*="dark:bg-"]) {
+  background-color: #494B5B;
+}
+
+.dark .bg-\[\#E2E2E2\]:not([class*="dark:bg-"]),
+.dark .bg-\[\#E5E7EB\]:not([class*="dark:bg-"]),
+.dark .bg-\[\#D1D5DB\]:not([class*="dark:bg-"]) {
+  background-color: #585A6D;
+}
+
+/* Inline Code Tags (#494B5B bg, 1px solid #585A6D border, #F4F4F6 text) */
+.dark code.bg-\[\#F3F4F6\]:not([class*="dark:bg-"]),
+.dark code.bg-\[\#F5F5F5\]:not([class*="dark:bg-"]),
+.dark code.bg-\[\#EFEFEF\]:not([class*="dark:bg-"]) {
+  background-color: #494B5B;
+  border: 1px solid #585A6D;
+  color: #F4F4F6;
+}
+
+/* Inline Code Tags inside #494B5B Callout Surfaces remain cleanly distinct */
+.dark [role="note"] code.bg-\[\#F3F4F6\]:not([class*="dark:bg-"]),
+.dark [role="note"] code.bg-\[\#F5F5F5\]:not([class*="dark:bg-"]),
+.dark [role="alert"] code.bg-\[\#F3F4F6\]:not([class*="dark:bg-"]),
+.dark [role="alert"] code.bg-\[\#F5F5F5\]:not([class*="dark:bg-"]),
+.dark [role="status"] code.bg-\[\#F3F4F6\]:not([class*="dark:bg-"]),
+.dark [role="status"] code.bg-\[\#F5F5F5\]:not([class*="dark:bg-"]) {
+  background-color: #3A3C49;
+  border-color: #666980;
+}
+
+/* Active Editable Inputs & Textareas (#323440 bg, 1px solid #666980, focus #FF6F3D) */
+.dark input.bg-white:not([class*="dark:bg-"]),
+.dark input.bg-\[\#FFFFFF\]:not([class*="dark:bg-"]),
+.dark textarea.bg-white:not([class*="dark:bg-"]),
+.dark textarea.bg-\[\#FFFFFF\]:not([class*="dark:bg-"]) {
+  background-color: #323440;
+  border-color: #666980;
+  color: #F4F4F6;
+}
+
+.dark input:not([readonly]):not(:disabled):not(.border-\[\#CB0000\]):focus,
+.dark textarea:not([readonly]):not(:disabled):not(.border-\[\#CB0000\]):focus {
+  border-color: #FF6F3D;
+}
+
+/* Read-only / Disabled Inputs (#494B5B bg, 1px solid #666980 border) */
+.dark input:disabled:not([class*="dark:bg-"]),
+.dark input[readonly]:not([class*="dark:bg-"]),
+.dark textarea:disabled:not([class*="dark:bg-"]),
+.dark textarea[readonly]:not([class*="dark:bg-"]) {
+  background-color: #494B5B;
+  border-color: #666980;
+  color: #BCBECA;
+}
+
+/* Secondary Outline Buttons (#494B5B bg, 1px solid #7A7D94 border, #F4F4F6 text) */
+.dark button.bg-white:not([class*="dark:bg-"]),
+.dark button.bg-\[\#FFFFFF\]:not([class*="dark:bg-"]) {
+  background-color: #494B5B;
+  border-color: #7A7D94;
+  color: #F4F4F6;
+}
+
+.dark button.bg-white:not([class*="dark:bg-"]):not(:disabled):hover,
+.dark button.bg-\[\#FFFFFF\]:not([class*="dark:bg-"]):not(:disabled):hover {
+  background-color: #585A6D;
+  border-color: #9092A6;
+}
+
+.dark button.bg-white:not([class*="dark:bg-"]) svg.text-\[\#666666\],
+.dark button.bg-white:not([class*="dark:bg-"]) svg.text-\[\#444444\],
+.dark button.bg-\[\#FFFFFF\]:not([class*="dark:bg-"]) svg.text-\[\#666666\],
+.dark button.bg-\[\#FFFFFF\]:not([class*="dark:bg-"]) svg.text-\[\#444444\] {
+  color: #F4F4F6;
+}
+
+/* Outline Danger Buttons (transparent bg, rgba(239,68,68,0.5) border, #F87171 text) */
+.dark button.bg-white.border-\[\#FECACA\]:not([class*="dark:bg-"]),
+.dark button.bg-white.border-\[\#F9D9DB\]:not([class*="dark:bg-"]),
+.dark button.bg-white.text-\[\#DC2626\]:not([class*="dark:bg-"]),
+.dark button.bg-white.text-\[\#CB0000\]:not([class*="dark:bg-"]),
+.dark button.bg-\[\#FFFFFF\].border-\[\#FECACA\]:not([class*="dark:bg-"]),
+.dark button.bg-\[\#FFFFFF\].border-\[\#F9D9DB\]:not([class*="dark:bg-"]) {
+  background-color: transparent;
+  border-color: rgba(239, 68, 68, 0.5);
+  color: #F87171;
+}
+
+.dark button.bg-white.border-\[\#FECACA\]:not([class*="dark:bg-"]):not(:disabled):hover,
+.dark button.bg-white.border-\[\#F9D9DB\]:not([class*="dark:bg-"]):not(:disabled):hover,
+.dark button.bg-white.text-\[\#DC2626\]:not([class*="dark:bg-"]):not(:disabled):hover,
+.dark button.bg-white.text-\[\#CB0000\]:not([class*="dark:bg-"]):not(:disabled):hover,
+.dark button.bg-\[\#FFFFFF\].border-\[\#FECACA\]:not([class*="dark:bg-"]):not(:disabled):hover,
+.dark button.bg-\[\#FFFFFF\].border-\[\#F9D9DB\]:not([class*="dark:bg-"]):not(:disabled):hover {
+  background-color: rgba(153, 27, 27, 0.45);
+  border-color: #EF4444;
+  color: #FFFFFF;
+}
+
+/* Primary Action Button & Disabled Primary (#585A6D bg, #9092A6 text, 1px solid #666980) */
+.dark .hover\:bg-\[\#E85E2E\]:not([class*="dark:hover:bg-"]):hover {
+  background-color: #FF8257;
+}
+
+.dark .bg-\[\#FF6F3D\]\/45:not([class*="dark:bg-"]) {
+  background-color: #585A6D;
+  color: #9092A6;
+  border: 1px solid #666980;
+}
+
+/* Fallback Danger Action Buttons (Unified Danger Outline in Dark Mode) */
+.dark button.bg-\[\#CB0000\]:not([class*="dark:bg-"]),
+.dark button.bg-\[\#DC2626\]:not([class*="dark:bg-"]) {
+  background-color: transparent;
+  border: 1px solid rgba(239, 68, 68, 0.5);
+  color: #F87171;
+}
+
+.dark button.hover\:bg-\[\#A60000\]:not([class*="dark:hover:bg-"]):hover,
+.dark button.hover\:bg-\[\#B91C1C\]:not([class*="dark:hover:bg-"]):hover {
+  background-color: rgba(153, 27, 27, 0.45);
+  border-color: #EF4444;
+  color: #FFFFFF;
+}
+
+/* Hover Surface Tokens */
+.dark .hover\:bg-\[\#F9FAFB\]:not([class*="dark:hover:bg-"]):hover,
+.dark .hover\:bg-\[\#FAFAFA\]:not([class*="dark:hover:bg-"]):hover,
+.dark .hover\:bg-\[\#F5F5F5\]:not([class*="dark:hover:bg-"]):hover,
+.dark .hover\:bg-\[\#F3F4F6\]:not([class*="dark:hover:bg-"]):hover,
+.dark .hover\:bg-\[\#EBEBEB\]:not([class*="dark:hover:bg-"]):hover,
+.dark .hover\:bg-\[\#EFEFEF\]:not([class*="dark:hover:bg-"]):hover,
+.dark .hover\:bg-\[\#EFEFEF\]\/70:not([class*="dark:hover:bg-"]):hover,
+.dark .hover\:bg-\[\#E5E7EB\]:not([class*="dark:hover:bg-"]):hover {
+  background-color: #494B5B;
+}
+
+.dark button.bg-white.hover\:bg-\[\#F9FAFB\]:not([class*="dark:hover:bg-"]):not(:disabled):hover,
+.dark button.bg-\[\#FFFFFF\].hover\:bg-\[\#F9FAFB\]:not([class*="dark:hover:bg-"]):not(:disabled):hover {
+  background-color: #585A6D;
+}
+
+.dark button.bg-white.hover\:bg-\[\#FEF2F2\]:not([class*="dark:hover:bg-"]):not(:disabled):hover,
+.dark button.bg-\[\#FFFFFF\].hover\:bg-\[\#FEF2F2\]:not([class*="dark:hover:bg-"]):not(:disabled):hover {
+  background-color: #4A1D1D;
+  border-color: #EF4444;
+  color: #F87171;
+}
+
+.dark .hover\:bg-\[\#FEF2F2\]:not([class*="dark:hover:bg-"]):not(:disabled):hover,
+.dark .hover\:bg-\[\#FEE2E2\]:not([class*="dark:hover:bg-"]):not(:disabled):hover,
+.dark .hover\:bg-\[\#F9D9DB\]:not([class*="dark:hover:bg-"]):not(:disabled):hover {
+  background-color: #4A1D1D;
+}
+
+.dark .hover\:bg-\[\#FFF9F7\]:not([class*="dark:hover:bg-"]):hover {
+  background-color: rgba(255, 111, 61, 0.14);
+}
+
+/* Semantic Badges & Surface Tints (Dark Emerald & True Red) */
+.dark .bg-\[\#DBF5E5\]:not([class*="dark:bg-"]),
+.dark .bg-\[\#E6F4EA\]:not([class*="dark:bg-"]) {
+  background-color: #063828;
+}
+
+.dark .bg-\[\#F9FEEF\]:not([class*="dark:bg-"]),
+.dark .bg-\[\#F9FEEF\]\/70:not([class*="dark:bg-"]) {
+  background-color: rgba(11, 110, 79, 0.25);
+}
+
+.dark .bg-\[\#F9D9DB\]:not([class*="dark:bg-"]),
+.dark .bg-\[\#FEE2E2\]:not([class*="dark:bg-"]),
+.dark .bg-\[\#FEF2F2\]:not([class*="dark:bg-"]) {
+  background-color: #4A1D1D;
+}
+
+.dark .bg-\[\#FFF0B3\]:not([class*="dark:bg-"]),
+.dark .bg-\[\#FFFBEB\]:not([class*="dark:bg-"]),
+.dark .bg-\[\#FFF7ED\]:not([class*="dark:bg-"]) {
+  background-color: #4A3B23;
+}
+
+.dark .bg-\[\#FFF7F4\]:not([class*="dark:bg-"]),
+.dark .bg-\[\#FFF5F1\]:not([class*="dark:bg-"]) {
+  background-color: rgba(255, 111, 61, 0.16);
+}
+
+/* Semantic Progress & Status Fills (Dark Emerald & True Red) */
+.dark .bg-\[\#007B14\]:not([class*="dark:bg-"]),
+.dark .bg-\[\#15803D\]:not([class*="dark:bg-"]),
+.dark .bg-\[\#228047\]:not([class*="dark:bg-"]) {
+  background-color: #11AA7A;
+}
+
+.dark .bg-\[\#CB0000\]:not(button):not([class*="dark:bg-"]),
+.dark .bg-\[\#AB1C26\]:not(button):not([class*="dark:bg-"]),
+.dark .bg-\[\#DC2626\]:not(button):not([class*="dark:bg-"]) {
+  background-color: #EF4444;
+}
+
+.dark .bg-\[\#D97706\]:not(button):not([class*="dark:bg-"]) {
+  background-color: #FCD34D;
+}
+
+/* Borders & Dividers (Gray-700 #585A6D, table row dividers #585A6D @ 60%) */
+.dark .border-\[\#E5E7EB\]:not([class*="dark:border-"]),
+.dark .border-\[\#E2E2E2\]:not([class*="dark:border-"]) {
+  border-color: #585A6D;
+}
+
+.dark .border-\[\#EFEFEF\]:not([class*="dark:border-"]),
+.dark .border-\[\#F3F4F6\]:not([class*="dark:border-"]),
+.dark .border-\[\#F5F5F5\]:not([class*="dark:border-"]) {
+  border-color: rgba(88, 90, 109, 0.6);
+}
+
+.dark .divide-\[\#EFEFEF\] > :not(:last-child),
+.dark .divide-\[\#F3F4F6\] > :not(:last-child),
+.dark .divide-\[\#E2E2E2\] > :not(:last-child) {
+  border-color: rgba(88, 90, 109, 0.6);
+}
+
+.dark .border-\[\#D1D5DB\]:not([class*="dark:border-"]):not(button),
+.dark .border-\[\#CCCCCC\]:not([class*="dark:border-"]):not(button),
+.dark .border-\[\#AAAAAA\]:not([class*="dark:border-"]) {
+  border-color: #666980;
+}
+
+.dark .hover\:border-\[\#9CA3AF\]:not([class*="dark:hover:border-"]):hover,
+.dark .hover\:border-\[\#999999\]:not([class*="dark:hover:border-"]):hover,
+.dark .hover\:border-\[\#CCCCCC\]:not([class*="dark:hover:border-"]):hover,
+.dark .hover\:border-\[\#666666\]:not([class*="dark:hover:border-"]):hover,
+.dark .hover\:border-\[\#AAAAAA\]:not([class*="dark:hover:border-"]):hover {
+  border-color: #9092A6;
+}
+
+.dark .border-\[\#FECACA\]:not([class*="dark:border-"]):not(button),
+.dark .border-\[\#F9D9DB\]:not([class*="dark:border-"]):not(button) {
+  border-color: #7F1D1D;
+}
+
+.dark .hover\:border-\[\#FCA5A5\]:not([class*="dark:hover:border-"]):not(:disabled):hover {
+  border-color: #EF4444;
+}
+
+.dark .border-\[\#007B14\]:not([class*="dark:border-"]),
+.dark .border-\[\#228047\]:not([class*="dark:border-"]) {
+  border-color: #11AA7A;
+}
+
+.dark .border-\[\#CB0000\]:not([class*="dark:border-"]) {
+  border-color: #EF4444;
+}
+
+.dark .border-\[\#262BA5\]:not([class*="dark:border-"]) {
+  border-color: #60A5FA;
+}
+
+.dark .ring-\[\#E2E2E2\]:not([class*="dark:ring-"]) {
+  --tw-ring-color: #585A6D;
+}
+
+/* Typography (No Stark White — Gray-100 #F4F4F6 down to Gray-400 #9092A6) */
+.dark .text-\[\#333333\]:not([class*="dark:text-"]),
+.dark .text-\[\#1A1A1A\]:not([class*="dark:text-"]) {
+  color: #F4F4F6;
+}
+
+.dark .text-\[\#444444\]:not([class*="dark:text-"]),
+.dark .text-\[\#4B5563\]:not([class*="dark:text-"]),
+.dark .text-\[\#555555\]:not([class*="dark:text-"]) {
+  color: #BCBECA;
+}
+
+.dark .text-\[\#666666\]:not([class*="dark:text-"]) {
+  color: #A6A8B8;
+}
+
+.dark .text-\[\#808080\]:not([class*="dark:text-"]),
+.dark .text-\[\#888888\]:not([class*="dark:text-"]),
+.dark .text-\[\#999999\]:not([class*="dark:text-"]),
+.dark .text-\[\#AAAAAA\]:not([class*="dark:text-"]) {
+  color: #9092A6;
+}
+
+.dark .hover\:text-\[\#333333\]:not([class*="dark:hover:text-"]):hover,
+.dark .hover\:text-\[\#444444\]:not([class*="dark:hover:text-"]):hover {
+  color: #F4F4F6;
+}
+
+/* Semantic Text Colors (Dark Emerald & True Red) */
+.dark .text-\[\#228047\]:not([class*="dark:text-"]),
+.dark .text-\[\#15803D\]:not([class*="dark:text-"]),
+.dark .text-\[\#007B14\]:not([class*="dark:text-"]) {
+  color: #4FEEBB;
+}
+
+.dark .text-\[\#AB1C26\]:not([class*="dark:text-"]),
+.dark .text-\[\#CB0000\]:not([class*="dark:text-"]),
+.dark .text-\[\#DC2626\]:not([class*="dark:text-"]),
+.dark .text-\[\#B91C1C\]:not([class*="dark:text-"]),
+.dark .text-\[\#991B1B\]:not([class*="dark:text-"]) {
+  color: #FCA5A5;
+}
+
+.dark .hover\:text-\[\#B91C1C\]:not([class*="dark:hover:text-"]):not(:disabled):hover,
+.dark .hover\:text-\[\#CB0000\]:not([class*="dark:hover:text-"]):not(:disabled):hover,
+.dark .hover\:text-\[\#DC2626\]:not([class*="dark:hover:text-"]):not(:disabled):hover {
+  color: #F87171;
+}
+
+.dark .text-\[\#262BA5\]:not([class*="dark:text-"]) {
+  color: #60A5FA;
+}
+
+.dark .text-\[\#B45309\]:not([class*="dark:text-"]) {
+  color: #FCD34D;
+}
+
+/* Disabled Secondary Buttons */
+.dark .disabled\:bg-\[\#F5F5F5\]:disabled {
+  background-color: #3A3C49;
+  border-color: #585A6D;
+}
+
+.dark .disabled\:text-\[\#999999\]:disabled {
+  color: #9092A6;
+}
+
+/* Modal Backdrops */
+.dark .bg-black\/35,
+.dark .bg-black\/40 {
+  background-color: rgba(24, 26, 33, 0.7);
+}
+
+/* Focus Ring Offsets */
+.dark [class*="ring-offset"] {
+  --tw-ring-offset-color: #3A3C49;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
