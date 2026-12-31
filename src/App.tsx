@@ -39,12 +39,16 @@ export default function App() {
       return 'light';
     }
   });
-  const [activeSection, setActiveSection] = useState<NavSectionId>('settings');
+  const [activeSection, setActiveSection] = useState<NavSectionId>('dashboard');
   const [settingsTab, setSettingsTab] = useState<SettingsTabId>('configuration');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [logoutModalOpen, setLogoutModalOpen] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const toastTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0 });
+  }, [activeSection]);
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', theme === 'dark');

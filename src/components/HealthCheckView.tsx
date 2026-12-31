@@ -378,14 +378,24 @@ export function HealthCheckView({
           </div>
 
           <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse min-w-[720px]">
+            <table
+              style={{ tableLayout: 'fixed' }}
+              className="table-fixed w-full text-left border-collapse min-w-[720px]"
+            >
+              <colgroup>
+                <col className="w-[28%]" style={{ width: '28%' }} />
+                <col className="w-[30%]" style={{ width: '30%' }} />
+                <col className="w-[18%]" style={{ width: '18%' }} />
+                <col className="w-[14%]" style={{ width: '14%' }} />
+                <col className="w-[10%]" style={{ width: '10%' }} />
+              </colgroup>
               <thead>
                 <tr className="bg-[#FAFAFA] border-b border-[#E2E2E2] text-[12px] font-semibold uppercase tracking-[0.03em] text-[#444444]">
-                  <th className="py-3 pl-6 pr-4">Service</th>
-                  <th className="py-3 px-4">Endpoint</th>
-                  <th className="py-3 px-4">Status</th>
-                  <th className="py-3 px-4 text-right">Latency</th>
-                  <th className="py-3 pl-4 pr-6 text-right w-[88px]">Details</th>
+                  <th className="py-3 px-6">Service</th>
+                  <th className="py-3 px-6">Endpoint</th>
+                  <th className="py-3 px-6">Status</th>
+                  <th className="py-3 px-6 text-right">Latency</th>
+                  <th className="py-3 px-6 text-right">Details</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#EFEFEF] dark:divide-[#585A6D]">
@@ -405,7 +415,7 @@ export function HealthCheckView({
                             : 'bg-white dark:bg-[#3A3C49] hover:bg-[#F5F5F5] dark:hover:bg-[#494B5B]'
                         }`}
                       >
-                        <td className="py-3.5 pl-6 pr-4 align-middle">
+                        <td className="py-3.5 px-6 align-middle">
                           <div className="text-[14px] font-semibold leading-[1.4] text-[#333333]">
                             {svc.name}
                           </div>
@@ -414,13 +424,16 @@ export function HealthCheckView({
                           </div>
                         </td>
 
-                        <td className="py-3.5 px-4 align-middle">
-                          <code className="font-mono font-normal text-[13px] leading-[1.4] text-[#444444]">
+                        <td className="py-3.5 px-6 align-middle">
+                          <code
+                            className="block font-mono font-normal text-[13px] leading-[1.4] text-[#444444] truncate"
+                            title={svc.endpoint}
+                          >
                             {svc.endpoint}
                           </code>
                         </td>
 
-                        <td className="py-3.5 px-4 align-middle">
+                        <td className="py-3.5 px-6 align-middle">
                           {isRefreshing ? (
                             <DsBadge variant="neutral">
                               <Loader2 className="w-3.5 h-3.5 animate-spin shrink-0" />
@@ -437,7 +450,7 @@ export function HealthCheckView({
                           )}
                         </td>
 
-                        <td className="py-3.5 px-4 text-right align-middle">
+                        <td className="py-3.5 px-6 text-right align-middle">
                           {isRefreshing ? (
                             <span className="font-mono font-normal text-[14px] leading-[1.4] text-[#9CA3AF]">
                               —
@@ -449,7 +462,7 @@ export function HealthCheckView({
                           )}
                         </td>
 
-                        <td className="py-3.5 pl-4 pr-6 text-right align-middle">
+                        <td className="py-3.5 px-6 text-right align-middle">
                           <button
                             type="button"
                             onClick={(e) => {
@@ -475,67 +488,72 @@ export function HealthCheckView({
 
                       {isExpanded && (
                         <tr className="bg-[#F9F9F9] dark:bg-[#323440] border-b border-[#EFEFEF] dark:border-[#585A6D]">
-                          {/* Col 1 (under SERVICE): HTTP / TCP Status */}
-                          <td className="py-4 pl-6 pr-4 align-top border-t border-[#EFEFEF] dark:border-[#585A6D]">
-                            <div className="text-[12px] font-semibold uppercase tracking-[0.03em] text-[#666666] dark:text-[#A6A8B8]">
-                              {svc.protocol} Status
-                            </div>
-                            <div
-                              className={`mt-1 font-mono font-normal text-[14px] leading-[1.4] whitespace-nowrap ${
-                                isErrorStatus ? 'text-[#AB1C26]' : 'text-[#333333] dark:text-[#F4F4F6]'
-                              }`}
-                            >
-                              {svc.statusDetail}
-                            </div>
-                          </td>
-
-                          {/* Col 2 (under ENDPOINT): Check Message */}
-                          <td className="py-4 px-4 align-top border-t border-[#EFEFEF] dark:border-[#585A6D]">
-                            <div className="text-[12px] font-semibold uppercase tracking-[0.03em] text-[#666666] dark:text-[#A6A8B8]">
-                              Check Message
-                            </div>
-                            <div className="mt-1 text-[14px] font-normal leading-[1.4] text-[#333333] dark:text-[#F4F4F6]">
-                              {svc.checkMessage}
-                            </div>
-                          </td>
-
-                          {/* Cols 3 & 4 (under STATUS + LATENCY): Diagnostics */}
                           <td
-                            colSpan={2}
-                            className="py-4 px-4 align-top border-t border-[#EFEFEF] dark:border-[#585A6D]"
+                            colSpan={5}
+                            className="p-0 border-t border-[#EFEFEF] dark:border-[#585A6D]"
                           >
-                            <div className="text-[12px] font-semibold uppercase tracking-[0.03em] text-[#666666] dark:text-[#A6A8B8]">
-                              Diagnostics
-                            </div>
-                            <div className="mt-1 font-mono font-normal text-[14px] leading-[1.4] text-[#333333] dark:text-[#F4F4F6] whitespace-nowrap">
-                              {svc.versionOrMeta}
-                            </div>
-                          </td>
+                            <div className="flex w-full items-stretch">
+                              {/* Block 1 (28%): HTTP / TCP Status — aligns with SERVICE */}
+                              <div className="w-[28%] shrink-0 px-6 py-4 min-w-0">
+                                <div className="text-[12px] font-semibold uppercase tracking-[0.03em] text-[#666666] dark:text-[#A6A8B8]">
+                                  {svc.protocol} Status
+                                </div>
+                                <div
+                                  className={`mt-1 font-mono font-normal text-[14px] leading-[1.4] whitespace-nowrap ${
+                                    isErrorStatus
+                                      ? 'text-[#AB1C26]'
+                                      : 'text-[#333333] dark:text-[#F4F4F6]'
+                                  }`}
+                                >
+                                  {svc.statusDetail}
+                                </div>
+                              </div>
 
-                          {/* Col 5 (under DETAILS): Icon-only Copy Button */}
-                          <td className="py-4 pl-4 pr-6 align-middle text-right border-t border-[#EFEFEF] dark:border-[#585A6D]">
-                            <div className="relative inline-flex items-center justify-end">
-                              <button
-                                type="button"
-                                onClick={(e) => {
-                                  e.stopPropagation();
-                                  handleCopyDiagnostic(svc);
-                                }}
-                                aria-label={`Copy ${svc.name} diagnostics`}
-                                title={isCopied ? 'Copied!' : 'Copy diagnostics JSON'}
-                                className="inline-flex items-center justify-center w-8 h-8 rounded-[4px] text-[#666666] dark:text-[#A6A8B8] hover:text-[#FF6F3D] hover:bg-[#EFEFEF]/80 dark:hover:bg-[#494B5B] transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6F3D]"
-                              >
-                                {isCopied ? (
-                                  <Check className="w-4 h-4 text-[#228047]" strokeWidth={2.2} />
-                                ) : (
-                                  <Copy className="w-4 h-4" strokeWidth={1.8} />
-                                )}
-                              </button>
-                              {isCopied && (
-                                <span className="pointer-events-none absolute -top-7 right-0 px-2 py-0.5 rounded-[4px] bg-[#1A1A1A] text-white text-[11px] font-medium whitespace-nowrap z-30">
-                                  Copied!
-                                </span>
-                              )}
+                              {/* Block 2 (30%): Check Message — aligns pixel-for-pixel with ENDPOINT */}
+                              <div className="w-[30%] shrink-0 px-6 py-4 min-w-0">
+                                <div className="text-[12px] font-semibold uppercase tracking-[0.03em] text-[#666666] dark:text-[#A6A8B8]">
+                                  Check Message
+                                </div>
+                                <div className="mt-1 text-[14px] font-normal leading-[1.4] text-[#333333] dark:text-[#F4F4F6]">
+                                  {svc.checkMessage}
+                                </div>
+                              </div>
+
+                              {/* Block 3 (42%): Diagnostics + Copy button — aligns with STATUS + LATENCY + DETAILS */}
+                              <div className="w-[42%] shrink-0 px-6 py-4 min-w-0 flex items-center justify-between gap-4">
+                                <div className="min-w-0">
+                                  <div className="text-[12px] font-semibold uppercase tracking-[0.03em] text-[#666666] dark:text-[#A6A8B8]">
+                                    Diagnostics
+                                  </div>
+                                  <div className="mt-1 font-mono font-normal text-[14px] leading-[1.4] text-[#333333] dark:text-[#F4F4F6] break-words">
+                                    {svc.versionOrMeta}
+                                  </div>
+                                </div>
+
+                                <div className="relative shrink-0 flex items-center justify-end">
+                                  <button
+                                    type="button"
+                                    onClick={(e) => {
+                                      e.stopPropagation();
+                                      handleCopyDiagnostic(svc);
+                                    }}
+                                    aria-label={`Copy ${svc.name} diagnostics`}
+                                    title={isCopied ? 'Copied!' : 'Copy diagnostics JSON'}
+                                    className="inline-flex items-center justify-center w-8 h-8 rounded-[4px] text-[#666666] dark:text-[#A6A8B8] hover:text-[#FF6F3D] hover:bg-[#EFEFEF]/80 dark:hover:bg-[#494B5B] transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6F3D]"
+                                  >
+                                    {isCopied ? (
+                                      <Check className="w-4 h-4 text-[#228047]" strokeWidth={2.2} />
+                                    ) : (
+                                      <Copy className="w-4 h-4" strokeWidth={1.8} />
+                                    )}
+                                  </button>
+                                  {isCopied && (
+                                    <span className="pointer-events-none absolute -top-7 right-0 px-2 py-0.5 rounded-[4px] bg-[#1A1A1A] text-white text-[11px] font-medium whitespace-nowrap z-30">
+                                      Copied!
+                                    </span>
+                                  )}
+                                </div>
+                              </div>
                             </div>
                           </td>
                         </tr>
