@@ -4,7 +4,7 @@
  */
 
 import React, { useState, useCallback, useRef, useEffect } from 'react';
-import { CheckCircle2, X } from 'lucide-react';
+import { CheckCircle2, Info, X } from 'lucide-react';
 import { Sidebar, OnlyOfficeLogo, ThemeMode } from './components/Sidebar';
 import { DashboardView } from './components/DashboardView';
 import { StatisticsView } from './components/StatisticsView';
@@ -199,8 +199,10 @@ export default function App() {
         onChangeTheme={setTheme}
       />
 
-      {/* Main Content Canvas */}
-      <main className="flex-1 min-w-0 bg-white dark:bg-[#3A3C49] px-4 py-5 md:px-8 md:py-8 lg:px-12 lg:py-10">
+      {/* Main Workspace Area (Content + Subtle Disclaimer Footer) */}
+      <div className="flex-1 min-w-0 flex flex-col bg-white dark:bg-[#3A3C49]">
+        {/* Main Content Canvas */}
+        <main className="flex-1 min-w-0 px-4 py-5 md:px-8 md:py-8 lg:px-12 lg:py-10">
         {activeSection === 'dashboard' && (
           <DashboardView
             onNotify={handleNotify}
@@ -313,7 +315,38 @@ export default function App() {
               onReturnToDashboard={() => setActiveSection('dashboard')}
             />
           )}
-      </main>
+        </main>
+
+        {/* Subtle Global Prototype Disclaimer Footer */}
+        <footer
+          aria-label="Prototype disclaimer"
+          className="w-full py-2 px-4 sm:px-6 border-t border-[#E5E7EB] dark:border-[#585A6D] bg-[#FAFAFA] dark:bg-[#323440] text-[12px] leading-[1.45] text-[#666666] dark:text-[#A6A8B8]"
+        >
+          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-2 gap-y-1 text-center sm:text-left">
+            <span className="inline-flex items-center gap-1.5">
+              <Info
+                className="w-[14px] h-[14px] shrink-0 text-[#808080] dark:text-[#9092A6]"
+                strokeWidth={1.8}
+                aria-hidden="true"
+              />
+              <span>Interactive UI Prototype</span>
+            </span>
+            <span className="text-[#CCCCCC] dark:text-[#666980]" aria-hidden="true">
+              ·
+            </span>
+            <span>Demo data only (not a live server)</span>
+            <span className="text-[#CCCCCC] dark:text-[#666980]" aria-hidden="true">
+              ·
+            </span>
+            <span>
+              Designed by{' '}
+              <span className="font-semibold text-[#333333] dark:text-[#F4F4F6]">
+                Tatiana Ogirchuk
+              </span>
+            </span>
+          </div>
+        </footer>
+      </div>
 
       {/* Global Service Restart Confirmation Modal */}
       <ServiceRestartModal
