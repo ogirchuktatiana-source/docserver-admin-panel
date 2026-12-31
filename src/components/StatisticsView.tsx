@@ -871,7 +871,7 @@ export function StatisticsView({ onNotify }: StatisticsViewProps) {
                   <th className="py-3 pl-4 pr-6 w-[11%] text-right">Duration</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#EFEFEF] text-[14px] font-normal leading-[1.5]">
+              <tbody className="divide-y divide-[#EFEFEF] dark:divide-[#585A6D] text-[14px] font-normal leading-[1.5]">
                 {paginatedSessions.map((session, rowIndex) => {
                   const isCopied = copiedKeyId === session.id;
                   const primaryIp = session.users[0]?.ip ?? '—';
@@ -884,7 +884,7 @@ export function StatisticsView({ onNotify }: StatisticsViewProps) {
                   return (
                     <tr
                       key={session.id}
-                      className="hover:bg-[#F5F5F5] transition-colors align-middle"
+                      className="bg-white dark:bg-[#3A3C49] hover:bg-[#F5F5F5] dark:hover:bg-[#494B5B] transition-colors align-middle"
                     >
                       {/* Col 1: Document Key (Single Line: 24x24 Icon + key + copy) */}
                       <td className="py-3 pl-6 pr-4">
@@ -1041,7 +1041,7 @@ export function StatisticsView({ onNotify }: StatisticsViewProps) {
             </div>
           </>
         ) : (
-          <div className="py-12 px-6 text-center bg-[#FAFAFA]/60">
+          <div className="py-12 px-6 text-center bg-[#FAFAFA]/60 dark:bg-[#323440]">
             <div className="w-10 h-10 rounded-[10px] bg-white border border-[#E5E7EB] flex items-center justify-center mx-auto mb-3">
               <Users className="w-5 h-5 text-[#9CA3AF]" strokeWidth={1.8} />
             </div>
@@ -1068,22 +1068,22 @@ export function StatisticsView({ onNotify }: StatisticsViewProps) {
         )}
 
         {/* Card Footer: Pagination & Combined Summary */}
-        <div className="px-4 md:px-6 py-3.5 bg-[#FAFAFA] border-t border-[#E5E7EB] rounded-b-[12px] flex flex-wrap items-center justify-between gap-3">
-          <div className="text-[14px] font-normal leading-[1.5] text-[#666666] tabular-nums">
+        <div className="px-4 md:px-6 py-3.5 bg-[#FAFAFA] dark:bg-[#323440] border-t border-[#E5E7EB] dark:border-[#585A6D] rounded-b-[12px] flex flex-wrap items-center justify-between gap-3">
+          <div className="text-[14px] font-normal leading-[1.5] text-[#666666] dark:text-[#A6A8B8] tabular-nums">
             {filteredSessions.length === 0 ? (
               <span>Showing 0 active documents &middot; 0 users</span>
             ) : (
               <span>
                 Showing{' '}
-                <span className="font-mono font-normal text-[#333333]">
+                <span className="font-mono font-normal text-[#333333] dark:text-[#F4F4F6]">
                   {rangeStart}–{rangeEnd}
                 </span>{' '}
                 of{' '}
-                <span className="font-mono font-normal text-[#333333]">
+                <span className="font-mono font-normal text-[#333333] dark:text-[#F4F4F6]">
                   {filteredSessions.length}
                 </span>{' '}
                 active documents &middot;{' '}
-                <span className="font-mono font-normal text-[#333333]">
+                <span className="font-mono font-normal text-[#333333] dark:text-[#F4F4F6]">
                   {filteredUsersCount}
                 </span>{' '}
                 {filteredUsersCount === 1 ? 'user' : 'users'}

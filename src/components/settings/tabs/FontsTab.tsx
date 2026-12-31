@@ -466,7 +466,7 @@ export function FontsTab({ onNotify, onMarkRestartRequired }: TabProps) {
                 <th className="py-3 px-4 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#EFEFEF] text-[14px]">
+            <tbody className="divide-y divide-[#EFEFEF] dark:divide-[#585A6D] text-[14px]">
               {visibleFonts.length > 0 ? (
                 visibleFonts.map((font) => {
                   const isMarked = markedIds.has(font.id);
@@ -475,8 +475,8 @@ export function FontsTab({ onNotify, onMarkRestartRequired }: TabProps) {
                       key={font.id}
                       className={`transition-colors ${
                         isMarked
-                          ? 'bg-[#FEF2F2]/60'
-                          : 'even:bg-[#F5F5F5]/50 hover:bg-[#F5F5F5]'
+                          ? 'bg-[#FEF2F2]/60 dark:bg-[#4A1D1D]/70'
+                          : 'bg-white dark:bg-[#3A3C49] even:bg-[#F5F5F5]/50 dark:even:bg-[#3A3C49] hover:bg-[#F5F5F5] dark:hover:bg-[#494B5B]'
                       }`}
                     >
                       <td className="py-3 px-4 font-normal text-[#333333]">

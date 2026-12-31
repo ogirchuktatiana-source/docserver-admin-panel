@@ -388,7 +388,7 @@ export function HealthCheckView({
                   <th className="py-3 pl-4 pr-6 text-right w-[88px]">Details</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#EFEFEF]">
+              <tbody className="divide-y divide-[#EFEFEF] dark:divide-[#585A6D]">
                 {services.map((svc) => {
                   const isExpanded = expandedIds.has(svc.id);
                   const badge = STATUS_BADGE_META[svc.status];
@@ -400,7 +400,9 @@ export function HealthCheckView({
                       <tr
                         onClick={() => toggleExpand(svc.id)}
                         className={`cursor-pointer transition-colors ${
-                          isExpanded ? 'bg-[#F5F5F5]/80' : 'bg-white hover:bg-[#F5F5F5]'
+                          isExpanded
+                            ? 'bg-[#F5F5F5]/80 dark:bg-[#494B5B]'
+                            : 'bg-white dark:bg-[#3A3C49] hover:bg-[#F5F5F5] dark:hover:bg-[#494B5B]'
                         }`}
                       >
                         <td className="py-3.5 pl-6 pr-4 align-middle">
@@ -460,11 +462,11 @@ export function HealthCheckView({
                                 ? `Collapse ${svc.name} diagnostics`
                                 : `Expand ${svc.name} diagnostics`
                             }
-                            className="inline-flex items-center justify-center w-8 h-8 rounded-[6px] text-[#666666] hover:text-[#333333] hover:bg-[#EBEBEB] transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6F3D]"
+                            className="inline-flex items-center justify-center w-8 h-8 rounded-[6px] text-[#666666] dark:text-[#A6A8B8] hover:text-[#333333] dark:hover:text-[#F4F4F6] hover:bg-[#EBEBEB] dark:hover:bg-[#585A6D] transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6F3D]"
                           >
                             <ChevronDown
                               className={`w-4 h-4 transition-transform duration-150 ${
-                                isExpanded ? 'rotate-180 text-[#333333]' : ''
+                                isExpanded ? 'rotate-180 text-[#333333] dark:text-[#F4F4F6]' : ''
                               }`}
                             />
                           </button>
@@ -472,15 +474,15 @@ export function HealthCheckView({
                       </tr>
 
                       {isExpanded && (
-                        <tr className="bg-[#F9F9F9] border-b border-[#EFEFEF]">
+                        <tr className="bg-[#F9F9F9] dark:bg-[#323440] border-b border-[#EFEFEF] dark:border-[#585A6D]">
                           {/* Col 1 (under SERVICE): HTTP / TCP Status */}
-                          <td className="py-4 pl-6 pr-4 align-top border-t border-[#EFEFEF]">
-                            <div className="text-[12px] font-semibold uppercase tracking-[0.03em] text-[#666666]">
+                          <td className="py-4 pl-6 pr-4 align-top border-t border-[#EFEFEF] dark:border-[#585A6D]">
+                            <div className="text-[12px] font-semibold uppercase tracking-[0.03em] text-[#666666] dark:text-[#A6A8B8]">
                               {svc.protocol} Status
                             </div>
                             <div
                               className={`mt-1 font-mono font-normal text-[14px] leading-[1.4] whitespace-nowrap ${
-                                isErrorStatus ? 'text-[#AB1C26]' : 'text-[#333333]'
+                                isErrorStatus ? 'text-[#AB1C26]' : 'text-[#333333] dark:text-[#F4F4F6]'
                               }`}
                             >
                               {svc.statusDetail}
@@ -488,27 +490,30 @@ export function HealthCheckView({
                           </td>
 
                           {/* Col 2 (under ENDPOINT): Check Message */}
-                          <td className="py-4 px-4 align-top border-t border-[#EFEFEF]">
-                            <div className="text-[12px] font-semibold uppercase tracking-[0.03em] text-[#666666]">
+                          <td className="py-4 px-4 align-top border-t border-[#EFEFEF] dark:border-[#585A6D]">
+                            <div className="text-[12px] font-semibold uppercase tracking-[0.03em] text-[#666666] dark:text-[#A6A8B8]">
                               Check Message
                             </div>
-                            <div className="mt-1 text-[14px] font-normal leading-[1.4] text-[#333333]">
+                            <div className="mt-1 text-[14px] font-normal leading-[1.4] text-[#333333] dark:text-[#F4F4F6]">
                               {svc.checkMessage}
                             </div>
                           </td>
 
                           {/* Cols 3 & 4 (under STATUS + LATENCY): Diagnostics */}
-                          <td colSpan={2} className="py-4 px-4 align-top border-t border-[#EFEFEF]">
-                            <div className="text-[12px] font-semibold uppercase tracking-[0.03em] text-[#666666]">
+                          <td
+                            colSpan={2}
+                            className="py-4 px-4 align-top border-t border-[#EFEFEF] dark:border-[#585A6D]"
+                          >
+                            <div className="text-[12px] font-semibold uppercase tracking-[0.03em] text-[#666666] dark:text-[#A6A8B8]">
                               Diagnostics
                             </div>
-                            <div className="mt-1 font-mono font-normal text-[14px] leading-[1.4] text-[#333333] whitespace-nowrap">
+                            <div className="mt-1 font-mono font-normal text-[14px] leading-[1.4] text-[#333333] dark:text-[#F4F4F6] whitespace-nowrap">
                               {svc.versionOrMeta}
                             </div>
                           </td>
 
                           {/* Col 5 (under DETAILS): Icon-only Copy Button */}
-                          <td className="py-4 pl-4 pr-6 align-middle text-right border-t border-[#EFEFEF]">
+                          <td className="py-4 pl-4 pr-6 align-middle text-right border-t border-[#EFEFEF] dark:border-[#585A6D]">
                             <div className="relative inline-flex items-center justify-end">
                               <button
                                 type="button"
@@ -518,7 +523,7 @@ export function HealthCheckView({
                                 }}
                                 aria-label={`Copy ${svc.name} diagnostics`}
                                 title={isCopied ? 'Copied!' : 'Copy diagnostics JSON'}
-                                className="inline-flex items-center justify-center w-8 h-8 rounded-[4px] text-[#666666] hover:text-[#FF6F3D] hover:bg-[#EFEFEF]/80 transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6F3D]"
+                                className="inline-flex items-center justify-center w-8 h-8 rounded-[4px] text-[#666666] dark:text-[#A6A8B8] hover:text-[#FF6F3D] hover:bg-[#EFEFEF]/80 dark:hover:bg-[#494B5B] transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6F3D]"
                               >
                                 {isCopied ? (
                                   <Check className="w-4 h-4 text-[#228047]" strokeWidth={2.2} />
@@ -543,11 +548,13 @@ export function HealthCheckView({
           </div>
 
           {/* Table Footer */}
-          <div className="px-4 md:px-6 py-3.5 border-t border-[#E2E2E2] bg-[#FAFAFA]/60 flex items-center justify-between text-[13px] font-normal text-[#666666]">
+          <div className="px-4 md:px-6 py-3.5 border-t border-[#E2E2E2] dark:border-[#585A6D] bg-[#FAFAFA]/60 dark:bg-[#323440] flex items-center justify-between text-[13px] font-normal text-[#666666] dark:text-[#A6A8B8]">
             <span>
               Last checked:{' '}
-              <span className="font-mono text-[#333333] tabular-nums">{lastChecked}</span>
-              <span className="mx-2 text-[#AAAAAA]" aria-hidden="true">
+              <span className="font-mono text-[#333333] dark:text-[#F4F4F6] tabular-nums">
+                {lastChecked}
+              </span>
+              <span className="mx-2 text-[#AAAAAA] dark:text-[#666980]" aria-hidden="true">
                 ·
               </span>
               <span className="tabular-nums">{services.length} endpoints checked</span>

@@ -513,7 +513,7 @@ export function ForgottenFilesView({ onNotify }: ForgottenFilesViewProps) {
                 )}
               </div>
 
-              <div className="divide-y divide-[#EFEFEF]">
+              <div className="divide-y divide-[#EFEFEF] dark:divide-[#585A6D]">
                 {paginatedFiles.map((file) => {
                   const isSelected = selectedIds.has(file.id);
                   const isCopied = copiedId === file.id;
@@ -522,7 +522,9 @@ export function ForgottenFilesView({ onNotify }: ForgottenFilesViewProps) {
                     <div
                       key={file.id}
                       className={`px-4 py-3 transition-colors ${
-                        isSelected ? 'bg-[#F9FEEF]/70' : 'bg-white'
+                        isSelected
+                          ? 'bg-[#F9FEEF]/70 dark:bg-[#494B5B]'
+                          : 'bg-white dark:bg-[#3A3C49]'
                       }`}
                     >
                       <div className="flex items-start gap-3">
@@ -680,7 +682,7 @@ export function ForgottenFilesView({ onNotify }: ForgottenFilesViewProps) {
                     <th className="py-3 pl-3 pr-6 w-[136px] text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#EFEFEF]">
+                <tbody className="divide-y divide-[#EFEFEF] dark:divide-[#585A6D]">
                   {paginatedFiles.map((file) => {
                     const isSelected = selectedIds.has(file.id);
                     const isCopied = copiedId === file.id;
@@ -689,7 +691,9 @@ export function ForgottenFilesView({ onNotify }: ForgottenFilesViewProps) {
                       <tr
                         key={file.id}
                         className={`group/row transition-colors ${
-                          isSelected ? 'bg-[#F9FEEF]/70' : 'hover:bg-[#F5F5F5]'
+                          isSelected
+                            ? 'bg-[#F9FEEF]/70 dark:bg-[#494B5B]'
+                            : 'bg-white dark:bg-[#3A3C49] hover:bg-[#F5F5F5] dark:hover:bg-[#494B5B]'
                         }`}
                       >
                         <td className="py-3.5 pl-6 pr-2 align-middle">
@@ -800,9 +804,16 @@ export function ForgottenFilesView({ onNotify }: ForgottenFilesViewProps) {
             </div>
 
             {/* Pagination Footer */}
-            <div className="px-4 py-3.5 md:px-6 md:py-4 border-t border-[#E5E7EB] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-              <div className="text-[13px] text-[#666666] tabular-nums">
-                Showing {showingStart}–{showingEnd} of {filteredFiles.length}{' '}
+            <div className="px-4 py-3.5 md:px-6 md:py-4 bg-[#FAFAFA] dark:bg-[#323440] border-t border-[#E5E7EB] dark:border-[#585A6D] rounded-b-[12px] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+              <div className="text-[13px] text-[#666666] dark:text-[#A6A8B8] tabular-nums">
+                Showing{' '}
+                <span className="font-mono text-[#333333] dark:text-[#F4F4F6]">
+                  {showingStart}–{showingEnd}
+                </span>{' '}
+                of{' '}
+                <span className="font-mono text-[#333333] dark:text-[#F4F4F6]">
+                  {filteredFiles.length}
+                </span>{' '}
                 {filteredFiles.length === 1 ? 'file' : 'files'}
               </div>
 

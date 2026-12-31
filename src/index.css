@@ -122,15 +122,21 @@ main button:not([role="switch"]):not([role="option"]):not([role="tab"]):not([ari
 .dark .bg-\[\#F9F9F9\]:not([class*="dark:bg-"]),
 .dark .bg-\[\#F9FAFB\]:not([class*="dark:bg-"]),
 .dark .bg-\[\#FAFAFA\]:not([class*="dark:bg-"]),
+.dark .bg-\[\#FAFAFA\]\/60:not([class*="dark:bg-"]),
 .dark .bg-\[\#F5F5F5\]:not([class*="dark:bg-"]) {
   background-color: #323440;
 }
 
-/* Elevated Neutral Chips, Icon Wells & Sub-Bars (Gray-800 #494B5B) */
+/* Elevated Neutral Chips, Selected/Expanded Table Rows & Sub-Bars (Gray-800 #494B5B) */
 .dark .bg-\[\#F3F4F6\]:not([class*="dark:bg-"]),
 .dark .bg-\[\#EFEFEF\]:not([class*="dark:bg-"]),
-.dark .bg-\[\#EBEBEB\]:not([class*="dark:bg-"]) {
+.dark .bg-\[\#EBEBEB\]:not([class*="dark:bg-"]),
+.dark .bg-\[\#F5F5F5\]\/80:not([class*="dark:bg-"]) {
   background-color: #494B5B;
+}
+
+.dark .even\:bg-\[\#F5F5F5\]\/50:not([class*="dark:even:bg-"]):nth-child(even) {
+  background-color: #3A3C49;
 }
 
 .dark .bg-\[\#E2E2E2\]:not([class*="dark:bg-"]),
@@ -262,6 +268,7 @@ main button:not([role="switch"]):not([role="option"]):not([role="tab"]):not([ari
 .dark .hover\:bg-\[\#EBEBEB\]:not([class*="dark:hover:bg-"]):hover,
 .dark .hover\:bg-\[\#EFEFEF\]:not([class*="dark:hover:bg-"]):hover,
 .dark .hover\:bg-\[\#EFEFEF\]\/70:not([class*="dark:hover:bg-"]):hover,
+.dark .hover\:bg-\[\#EFEFEF\]\/80:not([class*="dark:hover:bg-"]):hover,
 .dark .hover\:bg-\[\#E5E7EB\]:not([class*="dark:hover:bg-"]):hover {
   background-color: #494B5B;
 }
@@ -301,7 +308,8 @@ main button:not([role="switch"]):not([role="option"]):not([role="tab"]):not([ari
 
 .dark .bg-\[\#F9D9DB\]:not([class*="dark:bg-"]),
 .dark .bg-\[\#FEE2E2\]:not([class*="dark:bg-"]),
-.dark .bg-\[\#FEF2F2\]:not([class*="dark:bg-"]) {
+.dark .bg-\[\#FEF2F2\]:not([class*="dark:bg-"]),
+.dark .bg-\[\#FEF2F2\]\/60:not([class*="dark:bg-"]) {
   background-color: #4A1D1D;
 }
 
@@ -345,10 +353,10 @@ main button:not([role="switch"]):not([role="option"]):not([role="tab"]):not([ari
   border-color: rgba(88, 90, 109, 0.6);
 }
 
-.dark .divide-\[\#EFEFEF\] > :not(:last-child),
-.dark .divide-\[\#F3F4F6\] > :not(:last-child),
-.dark .divide-\[\#E2E2E2\] > :not(:last-child) {
-  border-color: rgba(88, 90, 109, 0.6);
+.dark .divide-\[\#EFEFEF\]:not([class*="dark:divide-"]) > :not(:last-child),
+.dark .divide-\[\#F3F4F6\]:not([class*="dark:divide-"]) > :not(:last-child),
+.dark .divide-\[\#E2E2E2\]:not([class*="dark:divide-"]) > :not(:last-child) {
+  border-color: #585A6D;
 }
 
 .dark .border-\[\#D1D5DB\]:not([class*="dark:border-"]):not(button),

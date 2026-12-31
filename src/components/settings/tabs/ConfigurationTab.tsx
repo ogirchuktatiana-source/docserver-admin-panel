@@ -1256,7 +1256,7 @@ export function ConfigurationTab({
                     </th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E2E2E2] bg-[#FFFFFF]">
+                <tbody className="divide-y divide-[#E2E2E2] dark:divide-[#585A6D] bg-[#FFFFFF] dark:bg-[#3A3C49]">
                   {filteredRows.length > 0 ? (
                     filteredRows.map((row) => {
                       const isMismatch = row.status === 'restart-required';
@@ -1271,8 +1271,8 @@ export function ConfigurationTab({
                           key={row.key}
                           className={`transition-colors ${
                             isMismatch
-                              ? 'bg-[#FFFBEB]'
-                              : 'bg-[#FFFFFF] hover:bg-[#FAFAFA]'
+                              ? 'bg-[#FFFBEB] dark:bg-[#4A3B23]'
+                              : 'bg-[#FFFFFF] dark:bg-[#3A3C49] hover:bg-[#FAFAFA] dark:hover:bg-[#494B5B]'
                           }`}
                         >
                           {/* Column 1: Parameter Key */}
