@@ -113,7 +113,12 @@ export function SettingsView({
         )}
         {activeTab === 'license' && <LicenseTab onNotify={onNotify} />}
         {activeTab === 'https-ssl' && <HttpsSslTab onNotify={onNotify} />}
-        {activeTab === 'pdf-signing' && <PdfSigningTab onNotify={onNotify} />}
+        {activeTab === 'pdf-signing' && (
+          <PdfSigningTab
+            onNotify={onNotify}
+            onMarkRestartRequired={onMarkRestartRequired}
+          />
+        )}
         {activeTab === 'fonts' && (
           <FontsTab onNotify={onNotify} onMarkRestartRequired={onMarkRestartRequired} />
         )}

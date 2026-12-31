@@ -49,10 +49,10 @@ interface IpFilteringState {
 
 const INITIAL_STATE: IpFilteringState = {
   rules: [
-    { id: 'rule-1', type: 'Allow', value: 'kim.teamlab.info' },
-    { id: 'rule-2', type: 'Allow', value: 'oo-ocis.qa-onlyoffice.net' },
-    { id: 'rule-3', type: 'Allow', value: 'oo-wopiserver.qa-onlyoffice.net' },
-    { id: 'rule-4', type: 'Allow', value: 'sp-se.div.qa-onlyoffice.net' },
+    { id: 'rule-1', type: 'Allow', value: 'portal.example.com' },
+    { id: 'rule-2', type: 'Allow', value: 'ocis.example.com' },
+    { id: 'rule-3', type: 'Allow', value: 'wopi.example.com' },
+    { id: 'rule-4', type: 'Allow', value: 'sharepoint.example.com' },
     { id: 'rule-5', type: 'Allow', value: '*' },
   ],
   network: {

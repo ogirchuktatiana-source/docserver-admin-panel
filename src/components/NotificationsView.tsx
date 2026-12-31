@@ -45,8 +45,8 @@ const INITIAL_NOTIFICATIONS_STATE: NotificationsState = {
     password: '',
   },
   emails: {
-    fromEmail: 'noreply@onlyoffice.local',
-    toEmail: 'admin@onlyoffice.local',
+    fromEmail: 'noreply@example.com',
+    toEmail: 'admin@example.com',
   },
 };
 

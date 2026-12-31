@@ -275,7 +275,7 @@ const SAMPLE_MCP_JSON = `{
       "args": ["-y", "@modelcontextprotocol/server-filesystem", "/var/onlyoffice/docs"]
     },
     "postgres-analytics": {
-      "url": "https://mcp.internal.local/postgres/sse"
+      "url": "https://mcp.example.com/postgres/sse"
     }
   }
 }`;

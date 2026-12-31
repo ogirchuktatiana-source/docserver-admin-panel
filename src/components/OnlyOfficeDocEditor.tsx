@@ -468,7 +468,7 @@ export function OnlyOfficeDocEditor({
       if (!isValidHttpUrl(normalizedServerUrl)) {
         setStatus('error');
         setErrorMessage(
-          'Invalid DocServer URL. Provide a full http:// or https:// address (e.g. https://docs.company.com or http://localhost:8080).'
+          'Invalid DocServer URL. Provide a full http:// or https:// address (e.g. https://docs.example.com or http://localhost:8080).'
         );
         return;
       }

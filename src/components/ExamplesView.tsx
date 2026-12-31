@@ -169,7 +169,7 @@ const INITIAL_DOC_CONTENT = {
 
 const INITIAL_PDF_FORM = {
   organization: 'Acme Global Holdings Ltd.',
-  contactEmail: 'infra-ops@acmeglobal.example',
+  contactEmail: 'admin@example.com',
   deploymentType: 'Cluster (Kubernetes)',
   seatsRequested: '1000',
   includeWopi: true,
@@ -1142,7 +1142,7 @@ export function ExamplesView({ onNotify }: ExamplesViewProps) {
                         <div className="rounded-[6px] bg-[#F9F9F9] border border-[#E2E2E2] p-4 grid grid-cols-1 sm:grid-cols-2 gap-3 font-mono text-[13px]">
                           <div>
                             <div className="text-[#666666] text-[12px]">Certificate Authority</div>
-                            <div className="text-[#333333] mt-0.5">GoDaddy.com Root G2</div>
+                            <div className="text-[#333333] mt-0.5">Example Trust CA Root G2</div>
                           </div>
                           <div>
                             <div className="text-[#666666] text-[12px]">JWT Algorithm</div>

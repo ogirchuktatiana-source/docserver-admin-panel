@@ -13,7 +13,7 @@ interface CustomProvidersModalProps {
 
 const SAMPLE_CUSTOM_JSON = `{
   "name": "Corporate vLLM Gateway",
-  "baseUrl": "https://llm.internal.company.com/v1",
+  "baseUrl": "https://llm.example.com/v1",
   "models": ["llama-3.3-70b-int", "qwen-2.5-coder-32b"],
   "isLocal": false
 }`;

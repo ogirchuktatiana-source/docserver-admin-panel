@@ -49,7 +49,7 @@ const INITIAL_STATE: RequestFilteringState = {
   blockCloudMetadata: true,
   timeoutMs: '30000',
   rules: [
-    { id: 'rf-rule-1', type: 'Allow', value: 'docs-storage.company.local' },
+    { id: 'rf-rule-1', type: 'Allow', value: 'docs-storage.example.com' },
     { id: 'rf-rule-2', type: 'Allow', value: '10.20.0.0/16' },
     { id: 'rf-rule-3', type: 'Deny', value: '169.254.169.254' },
   ],
